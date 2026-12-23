@@ -10,6 +10,7 @@
   let pageViewQueued = false;
   let leaving = false;
   let keepOff = false;
+  let localSaveFailed = false;
   let channel;
 
   try {
@@ -51,7 +52,7 @@
   }
 
   function startAnalytics() {
-    if (leaving || frame || pageViewQueued || keepOff || readPreference() !== 'granted') return;
+    if (leaving || frame || pageViewQueued || localSaveFailed || keepOff || readPreference() !== 'granted') return;
 
     const candidate = document.createElement('iframe');
     candidate.src = framePath;
@@ -60,7 +61,7 @@
     candidate.referrerPolicy = 'no-referrer';
     candidate.addEventListener('load', () => {
       if (candidate !== frame) return;
-      if (!leaving && !keepOff && readPreference() === 'granted') {
+      if (!leaving && !localSaveFailed && !keepOff && readPreference() === 'granted') {
         try {
           pageViewQueued = candidate.contentWindow.startPingtungAnalytics?.(parentPage()) === true;
         } catch {
@@ -75,8 +76,8 @@
 
   function refresh() {
     const preference = readPreference();
-    const granted = !keepOff && preference === 'granted';
-    status.textContent = keepOff || preference === undefined
+    const granted = !localSaveFailed && !keepOff && preference === 'granted';
+    status.textContent = localSaveFailed || keepOff || preference === undefined
       ? controls.dataset.storageError
       : granted ? controls.dataset.on : controls.dataset.off;
     allow.setAttribute('aria-pressed', String(granted));
@@ -90,8 +91,13 @@
 
     let saved = false;
     try {
-      localStorage.setItem(storageKey, preference);
-      saved = readPreference() === preference;
+      const staleGrant = localSaveFailed && preference === 'granted' && readPreference() === 'granted';
+      // Prove a fresh write when a failed revoke left the old grant readable.
+      if (staleGrant) localStorage.setItem(storageKey, 'denied');
+      if (!staleGrant || readPreference() === 'denied') {
+        localStorage.setItem(storageKey, preference);
+        saved = readPreference() === preference;
+      }
     } catch {
       // A failed write must leave this page off.
     }
@@ -104,6 +110,10 @@
       }
     }
 
+    // Passive synchronization can clear keepOff, but only this document can
+    // recover from its own failed save by explicitly granting again.
+    if (!saved) localSaveFailed = true;
+    else if (preference === 'granted') localSaveFailed = false;
     keepOff = !saved;
     if (saved || preference === 'denied') channel?.postMessage(saved ? preference : 'keep-off');
     refresh();
