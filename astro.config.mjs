@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { analyticsFramePath } from './src/lib/analytics-frame.mjs';
 
 const configuredSite = 'https://pingtungpark.com';
 
@@ -20,6 +21,7 @@ export default defineConfig({
   adapter: cloudflare({ configPath: 'wrangler.jsonc' }),
   integrations: [
     sitemap({
+      filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== analyticsFramePath,
       serialize(item) {
         const normalize = (value) => { const u = new URL(value); if (u.pathname !== '/' && u.pathname !== '/en/') u.pathname = u.pathname.replace(/\/$/, ''); return u.href; };
         item.url = normalize(item.url);

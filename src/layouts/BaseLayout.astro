@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import guide from '../data/guide.json';
+import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
 interface Props {title:string;description:string;canonicalPath:string;locale?:'zh'|'en';noindex?:boolean;alternateMode?:'full'|'self';}
 const {title,description,canonicalPath,locale='zh',noindex=false,alternateMode='full'}=Astro.props;
 const en=locale==='en';const site=new URL('https://pingtungpark.com');const canonical=new URL(canonicalPath,site).href;
@@ -17,10 +18,9 @@ const image='https://pingtungpark.com/images/og-pingtung-park.jpg';
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/><meta name="twitter:image:alt" content={en?'Waterside pavilion, historical photograph from January 2025':'池畔涼亭，2025年1月歷史照片'}/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/icons/favicon-180.png"/><link rel="manifest" href="/manifest.webmanifest"/>
 <slot name="head"/>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HXM22WWPKP');</script>
 </head><body class="noise"><a class="skip" href="#main">{en?'Skip to content':'跳到主要內容'}</a>
 <header class="site-header"><div class="header-row"><a href={home} class="brand" aria-label={en?'Pingtung Park guide home':'屏東公園指南首頁'}><img src="/logo.svg" width="165" height="48" alt={en?'Pingtung Park guide':'屏東公園參觀指南'}/></a><a class="language" href={en?zhPath:enPath} lang={en?'zh-Hant':'en'}>{en?'繁體中文':'English'}</a><details class="menu"><summary>{en?'Menu':'選單'} <span aria-hidden="true">☰</span></summary><nav aria-label={en?'Main navigation':'主要導覽'}>{Object.keys(guide).map(k=><a href={path(k)}>{navNames[k][en?1:0]}</a>)}</nav></details></div></header>
 <main id="main"><slot/></main>
-<footer><div class="container"><p>{en?'Independent, unofficial, nonprofit tourism and educational guide. We do not represent park management, the government or event organisers and do not sell tickets.':'獨立、非官方、非營利旅遊及科普資訊指南；不代表公園管理者、政府或活動主辦方，也不提供售票。'}</p><nav aria-label={en?'Footer':'頁尾'}>{Object.keys(guide).map(k=><a href={path(k)}>{navNames[k][en?1:0]}</a>)}<a href={prefix+'/privacy'}>{en?'Privacy & analytics':'隱私與分析說明'}</a></nav><p class="small">pingtungpark.com · {en?'Reviewed 2026-11-09. Follow current authority and on-site notices.':'2026-11-09查閱；出發前以主管機關與現場最新公告為準。'}</p></div></footer>
+<footer><div class="container"><p>{en?'Independent, unofficial tourism and educational guide. The itinerary includes an optional commercial hotel link. We do not represent park management, the government or event organisers, and we do not sell or issue tickets.':'獨立、非官方的旅遊及科普指南。行程頁提供可選的商業住宿連結。本站不代表公園管理者、政府或活動主辦方，也不售票或出票。'}</p><nav aria-label={en?'Footer':'頁尾'}>{Object.keys(guide).map(k=><a href={path(k)}>{navNames[k][en?1:0]}</a>)}<a href={prefix+'/privacy'}>{en?'Privacy & analytics':'隱私與分析說明'}</a></nav><AnalyticsPreferences locale={locale}/><p class="small">pingtungpark.com · {en?'Reviewed 2026-11-09. Follow current authority and on-site notices.':'2026-11-09查閱；出發前以主管機關與現場最新公告為準。'}</p></div></footer>
 <script is:inline>if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.getRegistrations().then(rs=>{for(const r of rs){if(r.active?.scriptURL===location.origin+'/sw.js')r.update();}}).catch(()=>{});});}</script>
 </body></html>

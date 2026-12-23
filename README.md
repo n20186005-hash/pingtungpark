@@ -14,4 +14,4 @@ Only the verified file **Pingtung Park, Jan 2025 (1).jpg**, Ralff Nestor Nacor, 
 
 ## Privacy
 
-GA4 automatically loads using the existing identifier. There is no site analytics consent switch. Bilingual privacy pages describe the actual behaviour, browser controls and hosting/possible independent measurement limits. Confirm final production HTML and actual browser requests after release; do not treat a single response as proof of permanent absence of hosting injection.
+GA4 is off by default. The footer records the visitor’s browser choice. On consent, the same-origin Worker route `/analytics-frame` uses the existing identifier to queue one manual page view for the parent document. The frame does not enter the sitemap and must never be served from an offline cache. Rejecting removes the frame and cannot recall sent data. The bilingual privacy pages cover the scope of the choice, possible independent Cloudflare measurement and optional Trip.com affiliate links. Verify Worker headers and possible hosting injection in an isolated preview before release.

@@ -1,0 +1,39 @@
+---
+interface Props { locale: 'zh' | 'en'; }
+const en = Astro.props.locale === 'en';
+const hotelUrl = 'https://ph.trip.com/hotels/pingtung-hotel-detail-88774223/tzu-chi-hotel/?Allianceid=7974128&SID=300882170&trip_sub1=pingtungpark&trip_sub3=D22558384';
+const tourismRecord = 'https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12141';
+---
+
+<section class="overnight-option" aria-labelledby="overnight-heading">
+  <h2 class="serif" id="overnight-heading">{en ? 'Staying overnight in Pingtung?' : '想在屏東市住一晚？'}</h2>
+  <p>{en
+    ? 'Check the last bus or train first. If you prefer to stay overnight, Tzu Chi Hotel is at No. 100, Linsen Road, Pingtung City. Park visits and public light displays during their announced dates are free to visit.'
+    : '先查回程末班公車或火車。如果想在屏東市留宿，可考慮林森路100號的子琪大飯店（Tzu Chi Hotel）。公園可免費遊覽，公告展期內也可免費欣賞公園燈飾。'}</p>
+  <p><a href={tourismRecord + (en ? '&lang2=en' : '')}>{en ? 'Hotel record from Taiwan’s Tourism Administration' : '交通部觀光署旅宿登記'}</a></p>
+  <p>{en
+    ? 'Affiliate link. This guide may earn a commission if you book through it. It opens a hotel listing only. Trip.com shows availability, prices and booking terms.'
+    : '這是聯盟連結。若透過此連結訂房，本站可能獲得佣金。連結僅供查看住宿，房況、價格及訂房條件請以 Trip.com 頁面為準。'}</p>
+  <a class="button overnight-button" href={hotelUrl} rel="sponsored noreferrer noopener">{en
+    ? 'View Tzu Chi Hotel on Trip.com'
+    : '在 Trip.com 查看子琪大飯店'}</a>
+</section>
+
+<style>
+  .overnight-option { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #17322644; }
+  .overnight-option p { margin-block: .5rem; }
+  .overnight-button {
+    min-height: 64px;
+    min-width: 280px;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: .5rem;
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.35;
+  }
+  @media (max-width: 700px) {
+    .overnight-button { width: 100%; min-width: 0; }
+  }
+</style>

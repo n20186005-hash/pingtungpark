@@ -1,0 +1,38 @@
+---
+import { analyticsFramePath, analyticsPreferenceKey } from '../lib/analytics-frame.mjs';
+interface Props { locale: 'zh' | 'en'; }
+const en = Astro.props.locale === 'en';
+---
+
+<div class="analytics-preferences" id="analytics-preferences"
+  data-analytics-preferences
+  data-storage-key={analyticsPreferenceKey}
+  data-frame-path={analyticsFramePath}
+  data-frame-title={en ? 'Pingtung Park analytics' : '屏東公園瀏覽分析'}
+  data-on={en ? 'Google Analytics is allowed on this browser.' : '此瀏覽器已允許 Google Analytics。'}
+  data-off={en ? 'Google Analytics is off.' : 'Google Analytics 已關閉。'}
+  data-storage-error={en
+    ? 'Your browser could not confirm the saved choice. Google Analytics is off on this page. An earlier choice may still apply in another page or on a later visit.'
+    : '瀏覽器無法確認是否已儲存這次選擇。此頁已關閉 Google Analytics；其他頁面或下次造訪仍可能沿用先前的選擇。'}
+  hidden>
+  <p>{en ? 'Optional Google Analytics for guide page views' : '選用 Google Analytics 記錄指南頁面瀏覽'}</p>
+  <button type="button" data-allow aria-pressed="false">{en ? 'Allow analytics' : '同意分析'}</button>
+  <button type="button" data-decline aria-pressed="true">{en ? 'Keep analytics off' : '關閉分析'}</button>
+  <p class="small" role="status" data-status></p>
+</div>
+<script is:inline defer src="/analytics-preferences.js"></script>
+
+<style>
+  .analytics-preferences { margin-block: 1.25rem; }
+  .analytics-preferences p { margin-block: .5rem; }
+  button {
+    min-height: 44px;
+    margin: 0 .4rem .25rem 0;
+    padding: .35rem .8rem;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: #fffdf7; color: #173226; }
+  button:focus-visible { outline: 3px solid #d7a948; outline-offset: 3px; }
+</style>
